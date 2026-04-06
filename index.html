@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BioShadai | Quintessence Life Premium</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0a2e1f;
+            --accent: #2ecc71;
+            --gold: #c5a059;
+            --text: #2d3436;
+            --light: #fdfdfd;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+        body { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); line-height: 1.6; background: var(--light); overflow-x: hidden; }
+
+        .container { padding: 0 20px; max-width: 800px; margin: 0 auto; }
+        .container-full { padding: 0 0 0 20px; max-width: 800px; margin: 0 auto; }
+        .title { font-family: 'Playfair Display', serif; font-size: 28px; text-align: center; color: var(--primary); margin-bottom: 30px; line-height: 1.2; }
+
+        /* Navigation */
+        .nav-glass { position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: rgba(255,255,255,0.9); backdrop-filter: blur(15px); z-index: 1000; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .logo { font-weight: 800; font-size: 20px; color: var(--primary); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .cta-mini { background: var(--primary); color: white; border: none; padding: 8px 15px; border-radius: 50px; font-weight: 700; font-size: 12px; cursor: pointer; }
+
+        /* Hero */
+        .hero-premium { padding: 110px 20px 60px; background: radial-gradient(circle at top right, #f0f7f3, #ffffff); text-align: center; }
+        .tagline { font-size: 10px; font-weight: 800; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 10px; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 34px; line-height: 1.1; margin: 15px 0; color: var(--primary); }
+        h1 span.italic { font-style: italic; color: var(--gold); }
+        .hero-img-container img { width: 100%; max-width: 280px; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)); margin: 25px 0; }
+        
+        .btn-primary { width: 100%; max-width: 400px; margin: 0 auto; background: var(--accent); color: white; border: none; padding: 22px; border-radius: 18px; font-size: 18px; font-weight: 800; box-shadow: 0 15px 30px rgba(46, 204, 113, 0.3); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; }
+        .glow-effect { animation: glow 2s infinite; }
+        @keyframes glow { 0%, 100% { box-shadow: 0 0 5px rgba(46,204,113,0.4); } 50% { box-shadow: 0 0 25px rgba(46,204,113,0.8); } }
+
+        /* Mechanism */
+        .mechanism { padding: 70px 0; background: var(--primary); color: white; }
+        .features-grid { display: grid; gap: 20px; padding: 0 20px; }
+        .feature-card { background: rgba(255,255,255,0.05); padding: 30px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); text-align: center; }
+        .icon-box { color: var(--accent); font-size: 36px; margin-bottom: 20px; }
+
+        /* Logistics */
+        .logistics { padding: 80px 20px; background: white; }
+        .time-item { position: relative; padding-left: 60px; margin-bottom: 40px; }
+        .step-num { position: absolute; left: 0; top: 0; font-family: 'Playfair Display'; font-size: 28px; color: var(--accent); font-weight: 700; }
+
+        /* Reviews */
+        .review-scroll { display: flex; overflow-x: auto; gap: 15px; padding-bottom: 20px; scroll-snap-type: x mandatory; }
+        .review-card { min-width: 280px; background: white; border-radius: 20px; border: 1px solid #eee; scroll-snap-align: start; }
+        .review-card img { width: 100%; height: 200px; object-fit: cover; }
+
+        /* FAQ */
+        .faq { padding: 60px 0; background: #f9f9f9; }
+        .faq-item { background: white; border-radius: 15px; padding: 20px; margin-bottom: 10px; cursor: pointer; border: 1px solid #eee; }
+        .faq-a { display: none; padding-top: 15px; color: #666; }
+
+        /* Modal */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 2000; align-items: center; justify-content: center; }
+        .modal-card { background: white; width: 92%; max-width: 450px; padding: 30px 20px; border-radius: 25px; position: relative; max-height: 95vh; overflow-y: auto; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 32px; border: none; background: none; color: #ccc; cursor: pointer; }
+
+        input, select { width: 100%; padding: 16px; margin: 8px 0; border: 1px solid #eee; border-radius: 14px; background: #fbfbfb; font-size: 15px; outline: none; }
+        .qty-control { background: #f0f7f3; padding: 15px; border-radius: 14px; margin: 10px 0; border: 1px dashed var(--accent); }
+        .btn-confirm { width: 100%; background: var(--primary); color: white; border: none; padding: 20px; border-radius: 16px; font-weight: 800; font-size: 17px; cursor: pointer; }
+
+        .wa-float { position: fixed; bottom: 25px; right: 20px; z-index: 1000; }
+        .wa-float i { background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 10px 30px rgba(37,211,102,0.4); }
+
+        .loader { display: none; width: 24px; height: 24px; border: 3px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-glass">
+        <div class="logo">Bio<span>Shadai</span></div>
+        <button class="cta-mini open-modal">COMMANDER</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-premium">
+        <div class="container">
+            <span class="tagline">🌿 Excellence Naturelle</span>
+            <h1>Redécouvrez un corps <span class="italic">sans douleur</span>.</h1>
+            <p style="color: #666; font-size: 16px; max-width: 320px; margin: 0 auto 30px;">Le complexe bio-actif qui régénère vos cellules dès 48h.</p>
+            <div class="hero-img-container">
+                <img src="https://monadia-bucket.sfo3.digitaloceanspaces.com/8b86707f-8104-49ba-a3ca-69208b452271.png" alt="Quintessence">
+            </div>
+            <button class="btn-primary glow-effect open-modal">
+                MA CURE À 15.000 F <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- MECANISME -->
+    <section class="mechanism">
+        <div class="container">
+            <h2 class="title" style="color:white">La science derrière l'effet</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fas fa-seedling"></i></div>
+                    <h3>Synergie Végétale</h3>
+                    <p>Moringa et Curcuma extraits à froid pour une pureté maximale.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fas fa-bolt"></i></div>
+                    <h3>Absorption Pro</h3>
+                    <p>Les actifs ciblent directement les zones inflammées en 15 min.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGISTIQUE -->
+    <section class="logistics">
+        <div class="container">
+            <h2 class="title">Sérénité Totale</h2>
+            <div class="time-item">
+                <span class="step-num">01</span>
+                <h4>Livraison Express</h4>
+                <p>Sous 24h à 48h partout en Côte d'Ivoire.</p>
+            </div>
+            <div class="time-item">
+                <span class="step-num">02</span>
+                <h4>Paiement Sécurisé</h4>
+                <p>Vous payez cash uniquement à la livraison.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMOIGNAGES -->
+    <section class="reviews">
+        <div class="container-full">
+            <h2 class="title">Ils revivent !</h2>
+            <div class="review-scroll">
+                <div class="review-card">
+                    <img src="https://monadia-bucket.sfo3.digitaloceanspaces.com/IMG_4386.jpeg" alt="Client 1">
+                    <div style="padding:15px">
+                        <p style="font-style:italic; font-size:14px">"Plus de douleurs en 1 semaine !"</p>
+                        <small><strong>- M. Bakayoko</strong></small>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <img src="https://monadia-bucket.sfo3.digitaloceanspaces.com/IMG_4380.jpeg" alt="Client 2">
+                    <div style="padding:15px">
+                        <p style="font-style:italic; font-size:14px">"Mon énergie est au top."</p>
+                        <small><strong>- Mme Koné</strong></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="title">Questions</h2>
+            <div class="faq-item">
+                <div class="faq-q"><strong>Livrez-vous partout ?</strong> <i class="fas fa-plus" style="float:right"></i></div>
+                <div class="faq-a">Oui, partout en Côte d'Ivoire.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q"><strong>Effets secondaires ?</strong> <i class="fas fa-plus" style="float:right"></i></div>
+                <div class="faq-a">Aucun, c'est 100% végétal et naturel.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL -->
+    <div id="orderModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="close-modal">&times;</button>
+            <h3 style="text-align:center; color:var(--primary)">Ma Commande</h3>
+            <form id="orderForm">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+                    <input type="text" id="lastName" placeholder="Nom" required>
+                    <input type="text" id="firstName" placeholder="Prénom" required>
+                </div>
+                <input type="text" id="address" placeholder="Lieu de livraison" required>
+                <div class="qty-control">
+                    <select id="quantity">
+                        <option value="1">1 Boîte (15.000 F)</option>
+                        <option value="2">2 Boîtes (25.000 F - Promo)</option>
+                        <option value="3">3 Boîtes (35.000 F - Top Cure)</option>
+                    </select>
+                </div>
+                <input type="tel" id="deliveryPhone" placeholder="Téléphone" required>
+                <input type="tel" id="whatsappPhone" placeholder="WhatsApp (optionnel)">
+                <button type="submit" id="submitBtn" class="btn-confirm">
+                    <span id="btnText">VALIDER</span>
+                    <div id="loader" class="loader"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <a href="https://wa.me/2250712147466" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        // MODAL
+        const modal = document.getElementById('orderModal');
+        document.querySelectorAll('.open-modal').forEach(b => b.onclick = () => modal.style.display = 'flex');
+        document.querySelector('.close-modal').onclick = () => modal.style.display = 'none';
+
+        // FAQ
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.onclick = () => {
+                const a = item.querySelector('.faq-a');
+                a.style.display = a.style.display === 'block' ? 'none' : 'block';
+            }
+        });
+
+        // WEBHOOK n8n
+        document.getElementById('orderForm').onsubmit = async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const qty = document.getElementById('quantity').value;
+            let total = (qty == "1") ? 15000 : (qty == "2") ? 25000 : 35000;
+
+            btn.disabled = true;
+            document.getElementById('btnText').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
+
+            const payload = {
+                code_produit: "BIO-SHADAI-05",
+                nom_produit: "Quintessence Bio Shadai",
+                prix_unitaire: 15000,
+                montant_total: total,
+                quantite: qty,
+                client: document.getElementById('lastName').value + ' ' + document.getElementById('firstName').value,
+                adresse: document.getElementById('address').value,
+                telephone: document.getElementById('deliveryPhone').value,
+                whatsapp: document.getElementById('whatsappPhone').value || "N/A",
+                date: new Date().toLocaleString()
+            };
+
+            try {
+                await fetch('https://digitaladn225.app.n8n.cloud/webhook/dropchampy', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload)
+                });
+                alert("✅ Commande enregistrée pour " + total + " F !");
+                modal.style.display = 'none';
+                this.reset();
+            } catch(e) {
+                alert("Erreur. Contactez-nous par WhatsApp.");
+            } finally {
+                btn.disabled = false;
+                document.getElementById('btnText').style.display = 'block';
+                document.getElementById('loader').style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
